@@ -755,16 +755,59 @@
         <span class="chip" id="mpesaModeChip">Instant M-PESA</span>
       </div>
 
-      <div class="plan-grid" id="planList"></div>
+      <div class="plan-grid" id="planList">
+        <button class="plan-tile" type="button" data-buy-pkg="pkg-hour">
+          <span class="plan-check" aria-hidden="true">✓</span>
+          <span class="plan-tag">Unlimited</span>
+          <div class="plan-title">1 Hour</div>
+          <div class="plan-price">KES 10</div>
+          <div class="plan-meta">1 Device · 10 Mbps</div>
+        </button>
+        <button class="plan-tile" type="button" data-buy-pkg="pkg-3hour">
+          <span class="plan-check" aria-hidden="true">✓</span>
+          <span class="plan-tag">Unlimited</span>
+          <div class="plan-title">3 Hours</div>
+          <div class="plan-price">KES 20</div>
+          <div class="plan-meta">1 Device · 10 Mbps</div>
+        </button>
+        <button class="plan-tile" type="button" data-buy-pkg="pkg-12hour">
+          <span class="plan-check" aria-hidden="true">✓</span>
+          <span class="plan-tag">Unlimited</span>
+          <div class="plan-title">12 Hours</div>
+          <div class="plan-price">KES 35</div>
+          <div class="plan-meta">1 Device · 15 Mbps</div>
+        </button>
+        <button class="plan-tile selected" type="button" data-buy-pkg="pkg-day">
+          <span class="plan-check" aria-hidden="true">✓</span>
+          <span class="plan-tag popular">Most Popular</span>
+          <div class="plan-title">24 Hours</div>
+          <div class="plan-price">KES 50</div>
+          <div class="plan-meta">Unlimited · 2 Devices · 15 Mbps</div>
+        </button>
+        <button class="plan-tile" type="button" data-buy-pkg="pkg-week">
+          <span class="plan-check" aria-hidden="true">✓</span>
+          <span class="plan-tag">Unlimited</span>
+          <div class="plan-title">7 Days</div>
+          <div class="plan-price">KES 250</div>
+          <div class="plan-meta">3 Devices + TV · 20 Mbps</div>
+        </button>
+        <button class="plan-tile" type="button" data-buy-pkg="pkg-month">
+          <span class="plan-check" aria-hidden="true">✓</span>
+          <span class="plan-tag popular">Most Popular</span>
+          <div class="plan-title">30 Days</div>
+          <div class="plan-price">KES 800</div>
+          <div class="plan-meta">Unlimited · 3 Devices + TV · 25 Mbps</div>
+        </button>
+      </div>
 
       <div class="mpesa-bar" id="mpesaCheckoutBox">
         <div class="mpesa-bar-title">
-          <span id="mpesaCheckoutLabel">Selected Plan: Tap a package above</span>
+          <span id="mpesaCheckoutLabel">Selected: <strong>24 Hours</strong> · <strong>KES 50</strong></span>
           <span style="font-size:11.5px;color:var(--muted);font-weight:600">Connects automatically after PIN</span>
         </div>
         <div class="mpesa-row">
           <input id="mpesaPhoneInput" placeholder="Enter Safaricom phone (e.g. 0712 345 678)" inputmode="tel">
-          <button class="btn mpesa" id="mpesaPayBtn" type="button">Pay with M-PESA →</button>
+          <button class="btn mpesa" id="mpesaPayBtn" type="button">Pay KES 50 &amp; Connect →</button>
         </div>
       </div>
       <div class="result" id="topupResult" role="status" aria-live="polite"></div>
