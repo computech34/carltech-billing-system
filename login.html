@@ -331,7 +331,7 @@
 
 <body>
   <div class="top-bar">
-    <a class="pill-btn" href="/connect.html">Captive Portal ↗</a>
+    <a class="pill-btn" href="connect.html">Captive Portal ↗</a>
     <button class="pill-btn" id="themeBtn" type="button">☀ Light / Dark</button>
   </div>
   <main>
@@ -386,46 +386,55 @@
         message.classList.add("visible");
       }
 
-      fetch("/api/auth/status", { credentials: "same-origin" })
-        .then(function (response) {
-          if (!response.ok) throw new Error("Could not check server sign-in status.");
-          return response.json();
-        })
-        .then(function (status) {
-          if (status.authenticated) {
-            window.location.replace("/index.html");
-            return;
-          }
-          setup = status.setupRequired;
-          if (setup) {
-            document.getElementById("title").textContent = "Initialize Admin Account";
-            document.getElementById("description").textContent = "Enter the one-time setup code printed in your server terminal and choose an administrator password (12+ characters).";
-            document.getElementById("setupCodeField").classList.remove("hidden");
-            document.getElementById("confirmField").classList.remove("hidden");
-            document.getElementById("confirmPassword").required = true;
-            document.getElementById("password").minLength = 12;
-            document.getElementById("password").autocomplete = "new-password";
-            document.getElementById("submitButton").textContent = "Create Administrator & Launch →";
-          }
-        })
-        .catch(function (error) { showMessage(error.message); });
+      var isStaticDemo = window.location.protocol === "file:" || /\.github\.io$/i.test(window.location.hostname);
+      if (isStaticDemo) {
+        document.getElementById("description").textContent = "GitHub Pages Demo Mode — enter any username & password (8+ chars) to explore the Hotspot Admin Console.";
+      } else {
+        fetch("api/auth/status", { credentials: "same-origin" })
+          .then(function (response) {
+            if (!response.ok) throw new Error("Could not check server sign-in status.");
+            return response.json();
+          })
+          .then(function (status) {
+            if (status.authenticated) {
+              window.location.replace("index.html");
+              return;
+            }
+            setup = status.setupRequired;
+            if (setup) {
+              document.getElementById("title").textContent = "Initialize Admin Account";
+              document.getElementById("description").textContent = "Enter the one-time setup code printed in your server terminal and choose an administrator password (12+ characters).";
+              document.getElementById("setupCodeField").classList.remove("hidden");
+              document.getElementById("confirmField").classList.remove("hidden");
+              document.getElementById("confirmPassword").required = true;
+              document.getElementById("password").minLength = 12;
+              document.getElementById("password").autocomplete = "new-password";
+              document.getElementById("submitButton").textContent = "Create Administrator & Launch →";
+            }
+          })
+          .catch(function (error) { showMessage(error.message); });
+      }
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
+        if (isStaticDemo) {
+          window.location.replace("index.html");
+          return;
+        }
         message.classList.remove("visible");
         var password = document.getElementById("password").value;
         var body = {
           username: document.getElementById("username").value,
           password: password
         };
-        var endpoint = "/api/auth/login";
+        var endpoint = "api/auth/login";
         if (setup) {
           if (password !== document.getElementById("confirmPassword").value) {
             showMessage("The passwords do not match.");
             return;
           }
           body.setupCode = document.getElementById("setupCode").value;
-          endpoint = "/api/auth/setup";
+          endpoint = "api/auth/setup";
         }
         fetch(endpoint, {
           method: "POST",
@@ -438,7 +447,7 @@
             return data;
           });
         }).then(function () {
-          window.location.replace("/index.html");
+          window.location.replace("index.html");
         }).catch(function (error) { showMessage(error.message); });
       });
     }());

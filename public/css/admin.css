@@ -2056,3 +2056,27 @@ td {
 [data-theme="light"] .button {
   border-radius: 9px;
 }
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 0 10px;
+  }
+
+  #serverStatus {
+    display: none;
+  }
+
+  .top-actions {
+    gap: 4px;
+  }
+
+  .top-actions .button {
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .top-actions .theme-toggle {
+    width: 32px;
+    height: 32px;
+  }
+}
