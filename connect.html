@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef3ff">
+  <title>CarlTech Wi-Fi Hotspot · Connect</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-top: #eaf0ff;
+      --bg-bottom: #f8fafd;
+      --card: #ffffff;
+      --surface: #f6f8fc;
+      --surface-blue: #f2f6ff;
+      --ink: #0f172a;
+      --ink-sec: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-blue: #c7d7fe;
+      --royal: #1d4ed8;
+      --royal-dark: #1e3a8a;
+      --royal-bright: #2563eb;
+      --royal-soft: #eff4ff;
+      --green: #15803d;
+      --green-bright: #16a34a;
+      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --shadow-card: 0 14px 40px -12px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+      --shadow-tile: 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px 44px;
+      background-color: var(--bg-bottom);
+      background-image:
+        radial-gradient(960px 420px at 50% -40px, rgba(29, 78, 216, 0.15), transparent 72%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 380px);
+      background-repeat: no-repeat;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .portal {
+      width: min(780px, 100%);
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    /* --- HERO BRAND HEADER (Full Uncropped CarlTech Logo) --- */
+    .hero-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 4px 0 6px;
+    }
+
+    .logo-frame {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 18px;
+      background: #000000;
+      box-shadow: 0 16px 36px -10px rgba(29, 78, 216, 0.28), 0 4px 12px rgba(15, 23, 42, 0.12);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+
+    .logo-frame img {
+      display: block;
+      width: min(215px, 64vw);
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .hero-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: #ffffff;
+      border: 1px solid var(--line-blue);
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.07);
+      color: var(--royal);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .1px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+    }
+
+    /* --- CRISP WHITE CARDS --- */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      color: var(--royal-bright);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 5px 0 5px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: 4px 0 4px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.35px;
+      color: var(--ink);
+    }
+
+    .subcopy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 99px;
+      padding: 5px 12px;
+      background: var(--royal-soft);
+      color: var(--royal);
+      border: 1px solid var(--line-blue);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chip.online {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: #bbf7d0;
+    }
+
+    .chip.warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: #fde68a;
+    }
+
+    /* --- HOTSPOT PACKAGE TILES --- */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+      margin-top: 20px;
+    }
+
+    .plan-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: var(--shadow-tile);
+      cursor: pointer;
+      transition: all .16s ease;
+    }
+
+    .plan-tile:hover {
+      border-color: #93c5fd;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -8px rgba(29, 78, 216, 0.14);
+    }
+
+    .plan-tile.selected {
+      border: 2px solid var(--royal-bright);
+      padding: 15.5px;
+      background: linear-gradient(180deg, #f5f8ff 0%, #ffffff 100%);
+      box-shadow: 0 10px 24px -8px rgba(29, 78, 216, 0.22);
+    }
+
+    .plan-check {
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: transparent;
+      background: #fff;
+      transition: all .15s ease;
+    }
+
+    .plan-tile.selected .plan-check {
+      border-color: var(--royal-bright);
+      background: var(--royal-bright);
+      color: #ffffff;
+    }
+
+    .plan-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      border-radius: 99px;
+      padding: 3px 9px;
+      background: var(--surface);
+      color: var(--ink-sec);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .plan-tag.popular {
+      background: var(--royal);
+      color: #ffffff;
+    }
+
+    .plan-title {
+      margin-top: 12px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -.2px;
+    }
+
+    .plan-price {
+      margin-top: 4px;
+      font-size: 22px;
+      font-weight: 850;
+      color: var(--royal);
+      letter-spacing: -.5px;
+    }
+
+    .plan-meta {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* --- M-PESA CHECKOUT STRIP --- */
+    .mpesa-bar {
+      margin-top: 20px;
+      border: 1px solid var(--line-blue);
+      border-radius: 16px;
+      padding: 18px;
+      background: var(--surface-blue);
+    }
+
+    .mpesa-bar-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-sec);
+      margin-bottom: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mpesa-row,
+    .reconnect-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .reconnect-row {
+      margin-top: 14px;
+    }
+
+    input {
+      width: 100%;
+      height: 46px;
+      border: 1.5px solid #d5deec;
+      border-radius: 12px;
+      padding: 0 14px;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    input:focus {
+      border-color: var(--royal-bright);
+      box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.14);
+      outline: none;
+    }
+
+    /* --- BUTTONS --- */
+    .btn {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: all .15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn.mpesa {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(21, 128, 61, 0.48);
+    }
+
+    .btn.mpesa:hover {
+      box-shadow: 0 10px 24px -5px rgba(21, 128, 61, 0.58);
+    }
+
+    .btn.royal {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(29, 78, 216, 0.45);
+    }
+
+    .btn.royal:hover {
+      box-shadow: 0 10px 24px -5px rgba(29, 78, 216, 0.55);
+    }
+
+    .btn.ghost {
+      min-height: 42px;
+      padding: 0 16px;
+      background: var(--surface);
+      color: var(--ink-sec);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .btn.ghost:hover {
+      border-color: #cbd5e1;
+      background: #eef2f8;
+    }
+
+    /* --- SECONDARY PILLS & DRAWERS --- */
+    .alt-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 7px 14px;
+      background: var(--surface);
+      color: var(--ink-sec);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 650;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .15s ease;
+    }
+
+    .link-pill:hover {
+      border-color: var(--royal-bright);
+      background: var(--royal-soft);
+      color: var(--royal);
+    }
+
+    .link-pill.wa {
+      background: var(--green-soft);
+      border-color: #bbf7d0;
+      color: var(--green);
+    }
+
+    .drawer {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 9px;
+    }
+
+    /* --- ACTIVE CONNECTED SESSION --- */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 13px;
+      margin-top: 18px;
+    }
+
+    .timer-box {
+      border: 1px solid var(--line-blue);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: var(--surface-blue);
+    }
+
+    .timer-box span {
+      display: block;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+
+    .timer-box strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 27px;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.6px;
+      color: var(--royal);
+    }
+
+    .progress-bar {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--royal-bright), var(--green-bright));
+      width: 0%;
+      transition: width .3s;
+    }
+
+    .qr-box {
+      display: grid;
+      place-items: center;
+      margin-top: 14px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 18px;
+      background: var(--surface);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .qr-box svg {
+      border-radius: 12px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .result {
+      display: none;
+      margin-top: 13px;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .result.visible {
+      display: block;
+    }
+
+    .result.invalid {
+      border-color: #fecdd3;
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .result.info {
+      border-color: #fde68a;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .receipt-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-sec);
+    }
+
+    .footer {
+      margin-top: 4px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .footer a {
+      color: var(--royal-bright);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    body {
+      background-color: var(--bg-bottom);
+      background-image: none;
+    }
+
+    .logo-frame {
+      display: grid;
+      width: min(160px, 52vw);
+      height: min(160px, 52vw);
+      place-items: center;
+      overflow: hidden;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: #000;
+      box-shadow: none;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 0;
+    }
+
+    .card {
+      border-radius: 15px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .05), 0 12px 30px -20px rgba(15, 23, 42, .24);
+    }
+
+    .plan-tile {
+      border-radius: 12px;
+      box-shadow: none;
+    }
+
+    .plan-tile:hover {
+      transform: none;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, .06);
+    }
+
+    .btn {
+      border-radius: 9px;
+      box-shadow: none;
+    }
+
+    .btn.mpesa,
+    .btn.royal {
+      background: var(--royal);
+    }
+
+    .btn.mpesa:hover,
+    .btn.royal:hover {
+      transform: none;
+      box-shadow: none;
+      background: var(--royal-dark);
+    }
+
+    .status-pill {
+      box-shadow: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 20px 12px 36px;
+      }
+
+      .card {
+        padding: 20px 16px;
+        border-radius: 18px;
+      }
+
+      .plan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .mpesa-row,
+      .reconnect-row,
+      .drawer-grid,
+      .timer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="portal">
+    <!-- FULL CARLTECH LOGO HERO -->
+    <header class="hero-brand">
+      <div class="logo-frame">
+        <img src="carltech-logo.jpeg" alt="CarlTech — Building Tomorrow, Delivering Excellence">
+      </div>
+      <div class="hero-pill-row">
+        <span class="status-pill">
+          <i class="live-dot"></i>
+          <span id="hotspotTitle">CarlTech Wi-Fi Hotspot</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- CONNECTED WIFI SESSION CARD (Appears once connected) -->
+    <section class="card hidden" id="dashboardCard">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Active Connection</div>
+          <h1 id="dashWelcome">You are Connected!</h1>
+          <p class="subcopy" id="dashPlanLabel">Active Pass: —</p>
+        </div>
+        <span class="chip online" id="dashStatusChip">● Online</span>
+      </div>
+
+      <div class="timer-grid">
+        <div class="timer-box">
+          <span>Time Remaining</span>
+          <strong id="dashTimeLeft">—</strong>
+        </div>
+        <div class="timer-box" style="background:var(--surface);border-color:var(--line)">
+          <span>Data Allowance</span>
+          <strong id="dashDataLeft" style="color:var(--ink)">Unlimited</strong>
+        </div>
+      </div>
+      <div class="progress-bar hidden" id="dataProgressWrap">
+        <div class="progress-fill" id="dataProgressFill"></div>
+      </div>
+
+      <form id="topupVoucherForm" class="reconnect-row">
+        <input id="topupVoucherCode" placeholder="Extend time with a Voucher or M-PESA code">
+        <button class="btn ghost" type="submit">Add Time</button>
+      </form>
+      <div class="result" id="dashResult" role="status" aria-live="polite"></div>
+
+      <div class="receipt-list" id="dashReceipts"></div>
+
+      <div class="alt-links">
+        <button class="link-pill" id="generateQrBtn" type="button">📺 Pair Smart TV (QR / PIN)</button>
+        <button class="link-pill" id="portalLogoutBtn" type="button">Disconnect Device</button>
+      </div>
+      <div class="qr-box hidden" id="qrBox"></div>
+    </section>
+
+    <!-- STEP 1: SELECT WIFI HOTSPOT PACKAGE -->
+    <section class="card" id="packagesSection">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Fast Unlimited Wi-Fi</div>
+          <h1>Choose Your Wi-Fi Package</h1>
+          <p class="subcopy">Tap a plan below and enter your M-PESA phone number for instant automatic access.</p>
+        </div>
+        <span class="chip" id="mpesaModeChip">Instant M-PESA</span>
+      </div>
+
+      <div class="plan-grid" id="planList"></div>
+
+      <div class="mpesa-bar" id="mpesaCheckoutBox">
+        <div class="mpesa-bar-title">
+          <span id="mpesaCheckoutLabel">Selected Plan: Tap a package above</span>
+          <span style="font-size:11.5px;color:var(--muted);font-weight:600">Connects automatically after PIN</span>
+        </div>
+        <div class="mpesa-row">
+          <input id="mpesaPhoneInput" placeholder="Enter Safaricom phone (e.g. 0712 345 678)" inputmode="tel">
+          <button class="btn mpesa" id="mpesaPayBtn" type="button">Pay with M-PESA →</button>
+        </div>
+      </div>
+      <div class="result" id="topupResult" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- STEP 2: VOUCHER OR M-PESA SMS CODE RECONNECT -->
+    <section class="card" id="authCard">
+      <div class="eyebrow">Quick Reconnect</div>
+      <h2>Already Paid or Have a Voucher?</h2>
+      <p class="subcopy">Enter your <strong>Voucher Code</strong> (e.g. <code>CT-7K4P2A</code>) or <strong>M-PESA SMS
+          Code</strong> (e.g. <code>SJK99XYZ</code>) to get back online.</p>
+
+      <form id="voucherForm" class="reconnect-row" novalidate>
+        <input id="voucherCodeInput" placeholder="Enter Voucher or M-PESA Receipt Code" autocapitalize="characters"
+          required>
+        <button class="btn royal" type="submit">Reconnect Wi-Fi →</button>
+      </form>
+
+      <div class="result" id="authResult" role="status" aria-live="polite"></div>
+
+      <div class="alt-links">
+        <button class="link-pill" type="button" id="toggleAccountBtn">👤 Monthly Account Sign-In</button>
+        <button class="link-pill" type="button" id="toggleTvBtn">📺 Smart TV 6-Digit PIN</button>
+        <a class="link-pill wa hidden" id="whatsappLink" target="_blank" rel="noopener">💬 WhatsApp Support</a>
+      </div>
+
+      <form id="connectForm" class="drawer hidden" novalidate>
+        <div style="font-size:12px;font-weight:750;margin-bottom:9px;color:var(--ink-sec)">Account Username &amp;
+          Password</div>
+        <div class="drawer-grid">
+          <input id="accountUsername" name="username" maxlength="32" autocomplete="username" autocapitalize="none"
+            placeholder="Username" required>
+          <input id="accountPassword" name="password" type="password" maxlength="128" autocomplete="current-password"
+            placeholder="Password" required>
+          <button class="btn royal" type="submit">Sign In</button>
+        </div>
+      </form>
+
+      <form id="tvPinForm" class="drawer hidden" novalidate>
+        <div style="font-size:12px;font-weight:750;margin-bottom:9px;color:var(--ink-sec)">Connect Smart TV with 6-Digit
+          PIN</div>
+        <div class="reconnect-row" style="margin-top:0">
+          <input id="tvPinInput" maxlength="6" placeholder="Enter 6-digit PIN from your phone" inputmode="numeric"
+            required>
+          <button class="btn royal" type="submit">Connect TV</button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <span id="supportStatus">Powered by CarlTech Software Company</span> · <a href="index.html">Admin Sign In</a>
+    </footer>
+  </main>
+  <script src="public/js/portal.js?v=4.0"></script>
+</body>
+
+</html>

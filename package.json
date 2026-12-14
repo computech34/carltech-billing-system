@@ -1,0 +1,13 @@
+{
+  "name": "carltech-wifi-billing",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Carltech Wi-Fi & ISP billing local server",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
