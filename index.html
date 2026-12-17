@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f6fc">
   <title>CarlTech · Wi-Fi Hotspot Billing</title>
   <script>
@@ -12,15 +13,16 @@
         if (saved === "light" || saved === "dark") {
           document.documentElement.setAttribute("data-theme", saved);
         }
-      } catch (e) {}
+      } catch (e) { }
     }());
   </script>
-  <link rel="stylesheet" href="public/css/admin.css?v=4.6">
+  <link rel="stylesheet" href="public/css/admin.css?v=4.1">
 </head>
+
 <body>
   <div class="app">
     <aside class="sidebar">
-      <div class="brand">
+      <div class="brand">https://application.kyu.ac.ke/gsp/gsp-listdocuments
         <img class="brand-logo" src="carltech-logo.jpeg" alt="Carltech logo">
         <div class="brand-text">
           <div class="brand-title">Carltech Hotspot</div>
@@ -30,41 +32,76 @@
       <div class="nav-label">Hotspot Console</div>
       <nav class="nav-list" aria-label="Main navigation">
         <button class="nav-button active" data-page="overview">
-          <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="9" rx="2" />
+              <rect x="14" y="3" width="7" height="5" rx="2" />
+              <rect x="14" y="12" width="7" height="9" rx="2" />
+              <rect x="3" y="16" width="7" height="5" rx="2" />
+            </svg></span>
           <span class="nav-text">Overview</span>
         </button>
         <button class="nav-button" data-page="vouchers" data-perm="vouchers:read">
-          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg></span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24">
+              <path
+                d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+              <path d="M13 5v2" />
+              <path d="M13 17v2" />
+              <path d="M13 11v2" />
+            </svg></span>
           <span class="nav-text">Plans &amp; Vouchers</span>
         </button>
         <button class="nav-button" data-page="billing" data-perm="billing:read">
-          <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg></span>
           <span class="nav-text">M-PESA &amp; Sales</span>
         </button>
         <button class="nav-button" data-page="customers" data-perm="customers:read">
-          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg></span>
           <span class="nav-text">Hotspot Users</span>
         </button>
         <button class="nav-button" data-page="routers" data-perm="sessions:read">
-          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+              <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+              <line x1="12" y1="20" x2="12.01" y2="20" />
+            </svg></span>
           <span class="nav-text">MikroTik &amp; Live Wi-Fi</span>
         </button>
         <button class="nav-button" data-page="staff" data-perm="shifts:own">
-          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg></span>
           <span class="nav-text">Staff &amp; Shifts</span>
         </button>
         <button class="nav-button" data-page="reports" data-perm="reports:read">
-          <span class="nav-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg></span>
           <span class="nav-text">Sales Reports</span>
         </button>
         <button class="nav-button" data-page="settings" data-perm="*">
-          <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg></span>
           <span class="nav-text">Settings</span>
         </button>
       </nav>
       <div class="side-bottom">
         <div class="router-mini">
-          <div class="router-mini-top"><span>Hotspot Gateway</span><span class="online-dot" id="sidebarRouterDot"></span></div>
+          <div class="router-mini-top"><span>Hotspot Gateway</span><span class="online-dot"
+              id="sidebarRouterDot"></span></div>
           <p id="sidebarRouterCopy">Checking hotspot router…</p>
         </div>
         <div class="profile">
@@ -79,17 +116,28 @@
 
     <main class="main">
       <header class="topbar">
-        <div class="crumb"><span class="crumb-pill">Wi-Fi Hotspot</span> <span aria-hidden="true">/</span> <strong id="breadcrumb">Overview</strong></div>
+        <div class="crumb"><span class="crumb-pill">Wi-Fi Hotspot</span> <span aria-hidden="true">/</span> <strong
+            id="breadcrumb">Overview</strong></div>
         <div class="top-actions">
           <span class="date-label" id="today"></span>
           <span class="status" id="serverStatus">Live</span>
           <span class="status pending" id="shiftBadge" hidden>Shift Closed</span>
           <button class="theme-toggle" id="themeToggle" type="button" title="Switch Dark / Light theme">
-            <svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="themeIcon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
             <span id="themeLabel">Light</span>
           </button>
-          <a class="button small success" href="/connect.html" target="_blank" rel="noopener">Hotspot Portal ↗</a>
-          <a class="button small" href="login.html">Admin Sign In</a>
+          <a class="button small success" href="connect.html" target="_blank" rel="noopener">Hotspot Portal ↗</a>
+          <button class="button small" id="logoutButton">Sign out</button>
         </div>
       </header>
 
@@ -111,7 +159,8 @@
             <article class="card metric emerald">
               <div class="metric-head"><span>Hotspot Revenue</span><span class="metric-icon green">↗</span></div>
               <div class="metric-value" id="kpiTotalRev">0</div>
-              <div class="metric-foot"><span class="trend" id="kpiTodayRev">Today: 0</span><span>· M-PESA &amp; Cash</span></div>
+              <div class="metric-foot"><span class="trend" id="kpiTodayRev">Today: 0</span><span>· M-PESA &amp;
+                  Cash</span></div>
             </article>
             <article class="card metric">
               <div class="metric-head"><span>Connected Devices</span><span class="metric-icon">⌁</span></div>
@@ -133,31 +182,88 @@
           <div class="split">
             <section class="panel">
               <div class="panel-head">
-                <div><div class="panel-title">7-Day Hotspot Sales &amp; Devices</div><div class="panel-subtitle">Daily M-PESA + cash voucher collections</div></div>
+                <div>
+                  <div class="panel-title">7-Day Hotspot Sales &amp; Devices</div>
+                  <div class="panel-subtitle">Daily M-PESA + cash voucher collections</div>
+                </div>
                 <span class="status" id="mpesaModeBadge">M-PESA Simulator</span>
               </div>
-              <div class="chart-wrap"><div class="chart" id="salesChart"></div></div>
-              <div class="legend"><span><i class="legend-dot"></i>Hotspot Revenue</span><span><i class="legend-dot light"></i>New Wi-Fi Users</span></div>
+              <div class="chart-wrap">
+                <div class="chart" id="salesChart"></div>
+              </div>
+              <div class="legend"><span><i class="legend-dot"></i>Hotspot Revenue</span><span><i
+                    class="legend-dot light"></i>New Wi-Fi Users</span></div>
             </section>
             <section class="panel">
-              <div class="panel-head"><div><div class="panel-title">Hotspot POS Actions</div><div class="panel-subtitle">Fast walk-in &amp; M-PESA operations</div></div></div>
+              <div class="panel-head">
+                <div>
+                  <div class="panel-title">Hotspot POS Actions</div>
+                  <div class="panel-subtitle">Fast walk-in &amp; M-PESA operations</div>
+                </div>
+              </div>
               <div class="quick-list">
-                <div class="quick-item"><div class="quick-left"><div class="quick-icon">⛁</div><div><div class="quick-name">Send M-PESA STK Prompt</div><div class="quick-detail">Charge customer phone &amp; issue pass</div></div></div><button class="button text" id="quickStkBtn">Prompt →</button></div>
-                <div class="quick-item"><div class="quick-left"><div class="quick-icon">▤</div><div><div class="quick-name">Generate Voucher Batch</div><div class="quick-detail">Up to 100 codes + printable QR cards</div></div></div><button class="button text" id="quickVoucherBtn">Create →</button></div>
-                <div class="quick-item"><div class="quick-left"><div class="quick-icon">♙</div><div><div class="quick-name">Create Monthly / TV Account</div><div class="quick-detail">Username &amp; password for hostels/TVs</div></div></div><button class="button text" id="quickCustomerBtn">Add →</button></div>
-                <div class="quick-item"><div class="quick-left"><div class="quick-icon">🛡</div><div><div class="quick-name">Cashier Shift Drawer</div><div class="quick-detail">Reconcile daily cash &amp; M-PESA</div></div></div><button class="button text" data-go="staff">Open →</button></div>
+                <div class="quick-item">
+                  <div class="quick-left">
+                    <div class="quick-icon">⛁</div>
+                    <div>
+                      <div class="quick-name">Send M-PESA STK Prompt</div>
+                      <div class="quick-detail">Charge customer phone &amp; issue pass</div>
+                    </div>
+                  </div><button class="button text" id="quickStkBtn">Prompt →</button>
+                </div>
+                <div class="quick-item">
+                  <div class="quick-left">
+                    <div class="quick-icon">▤</div>
+                    <div>
+                      <div class="quick-name">Generate Voucher Batch</div>
+                      <div class="quick-detail">Up to 100 codes + printable QR cards</div>
+                    </div>
+                  </div><button class="button text" id="quickVoucherBtn">Create →</button>
+                </div>
+                <div class="quick-item">
+                  <div class="quick-left">
+                    <div class="quick-icon">♙</div>
+                    <div>
+                      <div class="quick-name">Create Monthly / TV Account</div>
+                      <div class="quick-detail">Username &amp; password for hostels/TVs</div>
+                    </div>
+                  </div><button class="button text" id="quickCustomerBtn">Add →</button>
+                </div>
+                <div class="quick-item">
+                  <div class="quick-left">
+                    <div class="quick-icon">🛡</div>
+                    <div>
+                      <div class="quick-name">Cashier Shift Drawer</div>
+                      <div class="quick-detail">Reconcile daily cash &amp; M-PESA</div>
+                    </div>
+                  </div><button class="button text" data-go="staff">Open →</button>
+                </div>
               </div>
             </section>
           </div>
 
           <section class="panel table-panel">
             <div class="table-toolbar">
-              <div><div class="panel-title">Live Hotspot Payments</div><div class="panel-subtitle">Latest M-PESA STK, Till/Paybill, and Cash voucher sales</div></div>
+              <div>
+                <div class="panel-title">Live Hotspot Payments</div>
+                <div class="panel-subtitle">Latest M-PESA STK, Till/Paybill, and Cash voucher sales</div>
+              </div>
               <button class="button small" data-go="billing">All Payments →</button>
             </div>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>REFERENCE</th><th>METHOD</th><th>PASS / VOUCHER</th><th>PHONE</th><th>AMOUNT</th><th>M-PESA CODE</th><th>STATUS</th><th>TIME</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>REFERENCE</th>
+                    <th>METHOD</th>
+                    <th>PASS / VOUCHER</th>
+                    <th>PHONE</th>
+                    <th>AMOUNT</th>
+                    <th>M-PESA CODE</th>
+                    <th>STATUS</th>
+                    <th>TIME</th>
+                  </tr>
+                </thead>
                 <tbody id="overviewTxns"></tbody>
               </table>
             </div>
@@ -167,7 +273,11 @@
         <!-- PLANS & VOUCHERS -->
         <section class="page" id="page-vouchers">
           <div class="page-heading">
-            <div><h1>Hotspot Plans &amp; Vouchers</h1><p class="page-subtitle">Tap any Wi-Fi package to generate prepaid voucher codes, sell via Cash/M-PESA, or print QR tickets.</p></div>
+            <div>
+              <h1>Hotspot Plans &amp; Vouchers</h1>
+              <p class="page-subtitle">Tap any Wi-Fi package to generate prepaid voucher codes, sell via Cash/M-PESA, or
+                print QR tickets.</p>
+            </div>
             <div class="heading-actions">
               <button class="button" id="btnPrintVouchers">⎙ Print QR Tickets</button>
               <button class="button primary" id="btnNewVoucherBatch">＋ Generate Vouchers</button>
@@ -176,7 +286,10 @@
           <div class="package-list" id="voucherPackagesGrid"></div>
           <section class="panel table-panel">
             <div class="table-toolbar">
-              <div><div class="panel-title">Voucher Codes</div><div class="panel-subtitle">Filter and sell prepaid Wi-Fi passes</div></div>
+              <div>
+                <div class="panel-title">Voucher Codes</div>
+                <div class="panel-subtitle">Filter and sell prepaid Wi-Fi passes</div>
+              </div>
               <div class="toolbar-filters">
                 <select class="filter-select" id="voucherStatusFilter">
                   <option value="">All statuses</option>
@@ -190,7 +303,17 @@
             </div>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>VOUCHER CODE</th><th>WIFI PLAN</th><th>DURATION</th><th>PRICE</th><th>STATUS</th><th>CREATED</th><th></th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>VOUCHER CODE</th>
+                    <th>WIFI PLAN</th>
+                    <th>DURATION</th>
+                    <th>PRICE</th>
+                    <th>STATUS</th>
+                    <th>CREATED</th>
+                    <th></th>
+                  </tr>
+                </thead>
                 <tbody id="vouchersTableBody"></tbody>
               </table>
             </div>
@@ -200,10 +323,14 @@
         <!-- M-PESA & SALES (Pure Hotspot Payments First!) -->
         <section class="page" id="page-billing">
           <div class="page-heading">
-            <div><h1>M-PESA &amp; Hotspot Sales</h1><p class="page-subtitle">Instant M-PESA Daraja payments, walk-in cash sales, and expiry WhatsApp alerts.</p></div>
+            <div>
+              <h1>M-PESA &amp; Hotspot Sales</h1>
+              <p class="page-subtitle">Instant M-PESA Daraja payments, walk-in cash sales, and expiry WhatsApp alerts.
+              </p>
+            </div>
             <div class="heading-actions">
               <button class="button" id="btnBillingCycle">⟳ Check Expiring Passes</button>
-              <a class="button" href="/api/admin/reports/export?type=transactions">⇩ Export CSV</a>
+              <a class="button" href="api/admin/reports/export?type=transactions">⇩ Export CSV</a>
               <button class="button primary" id="btnBillingStk">⛁ Send M-PESA STK Prompt</button>
             </div>
           </div>
@@ -215,11 +342,27 @@
 
           <section class="panel table-panel" id="panelTransactions">
             <div class="table-toolbar">
-              <div><div class="panel-title">Hotspot Payment Ledger</div><div class="panel-subtitle">Customers can reconnect on the captive portal using their M-PESA Receipt Code</div></div>
+              <div>
+                <div class="panel-title">Hotspot Payment Ledger</div>
+                <div class="panel-subtitle">Customers can reconnect on the captive portal using their M-PESA Receipt
+                  Code</div>
+              </div>
             </div>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>REFERENCE</th><th>CHANNEL</th><th>TYPE</th><th>PHONE</th><th>AMOUNT</th><th>M-PESA RECEIPT</th><th>STATUS</th><th>TIME</th><th></th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>REFERENCE</th>
+                    <th>CHANNEL</th>
+                    <th>TYPE</th>
+                    <th>PHONE</th>
+                    <th>AMOUNT</th>
+                    <th>M-PESA RECEIPT</th>
+                    <th>STATUS</th>
+                    <th>TIME</th>
+                    <th></th>
+                  </tr>
+                </thead>
                 <tbody id="transactionsTableBody"></tbody>
               </table>
             </div>
@@ -227,11 +370,24 @@
 
           <section class="panel table-panel" id="panelReminders" hidden>
             <div class="table-toolbar">
-              <div><div class="panel-title">Expiry Alerts Queue</div><div class="panel-subtitle">One-click WhatsApp renewal reminders for weekly/monthly hotspot users</div></div>
+              <div>
+                <div class="panel-title">Expiry Alerts Queue</div>
+                <div class="panel-subtitle">One-click WhatsApp renewal reminders for weekly/monthly hotspot users</div>
+              </div>
             </div>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>USER</th><th>PHONE</th><th>ALERT</th><th>MESSAGE</th><th>STATUS</th><th>CREATED</th><th></th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>USER</th>
+                    <th>PHONE</th>
+                    <th>ALERT</th>
+                    <th>MESSAGE</th>
+                    <th>STATUS</th>
+                    <th>CREATED</th>
+                    <th></th>
+                  </tr>
+                </thead>
                 <tbody id="remindersTableBody"></tbody>
               </table>
             </div>
@@ -239,7 +395,10 @@
 
           <section class="panel table-panel" id="panelInvoices" hidden>
             <div class="table-toolbar">
-              <div><div class="panel-title">Printable Receipts &amp; Hostel/Room Bills</div><div class="panel-subtitle">Optional receipts for monthly room or business hotspot accounts</div></div>
+              <div>
+                <div class="panel-title">Printable Receipts &amp; Hostel/Room Bills</div>
+                <div class="panel-subtitle">Optional receipts for monthly room or business hotspot accounts</div>
+              </div>
               <div class="toolbar-filters">
                 <select class="filter-select" id="invoiceStatusFilter">
                   <option value="">All receipts</option>
@@ -251,7 +410,18 @@
             </div>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>RECEIPT #</th><th>USER</th><th>PLAN</th><th>TOTAL</th><th>PAID</th><th>DATE</th><th>STATUS</th><th></th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>RECEIPT #</th>
+                    <th>USER</th>
+                    <th>PLAN</th>
+                    <th>TOTAL</th>
+                    <th>PAID</th>
+                    <th>DATE</th>
+                    <th>STATUS</th>
+                    <th></th>
+                  </tr>
+                </thead>
                 <tbody id="invoicesTableBody"></tbody>
               </table>
             </div>
@@ -261,15 +431,21 @@
         <!-- HOTSPOT USERS -->
         <section class="page" id="page-customers">
           <div class="page-heading">
-            <div><h1>Hotspot Users &amp; Smart TVs</h1><p class="page-subtitle">Active voucher passes, weekly/monthly hotspot logins, and paired Smart TVs.</p></div>
+            <div>
+              <h1>Hotspot Users &amp; Smart TVs</h1>
+              <p class="page-subtitle">Active voucher passes, weekly/monthly hotspot logins, and paired Smart TVs.</p>
+            </div>
             <div class="heading-actions">
-              <a class="button" href="/api/admin/reports/export?type=customers">⇩ Export Users</a>
+              <a class="button" href="api/admin/reports/export?type=customers">⇩ Export Users</a>
               <button class="button primary" id="btnNewCustomer">＋ Add Hotspot Account</button>
             </div>
           </div>
           <section class="panel table-panel">
             <div class="table-toolbar">
-              <div><div class="panel-title">Active &amp; Registered Hotspot Passes</div><div class="panel-subtitle">Extend time, attach a Smart TV, or message on WhatsApp</div></div>
+              <div>
+                <div class="panel-title">Active &amp; Registered Hotspot Passes</div>
+                <div class="panel-subtitle">Extend time, attach a Smart TV, or message on WhatsApp</div>
+              </div>
               <div class="toolbar-filters">
                 <select class="filter-select" id="customerStatusFilter">
                   <option value="">All statuses</option>
@@ -282,7 +458,17 @@
             </div>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>USER / VOUCHER</th><th>WIFI PLAN</th><th>HOTSPOT ROUTER</th><th>DEVICES / TV</th><th>EXPIRES AT</th><th>STATUS</th><th></th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>USER / VOUCHER</th>
+                    <th>WIFI PLAN</th>
+                    <th>HOTSPOT ROUTER</th>
+                    <th>DEVICES / TV</th>
+                    <th>EXPIRES AT</th>
+                    <th>STATUS</th>
+                    <th></th>
+                  </tr>
+                </thead>
                 <tbody id="customersTableBody"></tbody>
               </table>
             </div>
@@ -292,7 +478,11 @@
         <!-- MIKROTIK & LIVE WIFI -->
         <section class="page" id="page-routers">
           <div class="page-heading">
-            <div><h1>MikroTik Hotspot &amp; Connected Devices</h1><p class="page-subtitle">Monitor devices currently using Wi-Fi, kick abusers, and configure MikroTik Captive Portal.</p></div>
+            <div>
+              <h1>MikroTik Hotspot &amp; Connected Devices</h1>
+              <p class="page-subtitle">Monitor devices currently using Wi-Fi, kick abusers, and configure MikroTik
+                Captive Portal.</p>
+            </div>
             <div class="heading-actions">
               <button class="button primary" id="btnAddRouter">＋ Add MikroTik Hotspot</button>
             </div>
@@ -300,12 +490,25 @@
           <div class="router-grid" id="routersGrid" style="margin-bottom:18px"></div>
           <section class="panel table-panel">
             <div class="table-toolbar">
-              <div><div class="panel-title">Devices Online Right Now</div><div class="panel-subtitle">Live hotspot sessions across your MikroTik gateways</div></div>
+              <div>
+                <div class="panel-title">Devices Online Right Now</div>
+                <div class="panel-subtitle">Live hotspot sessions across your MikroTik gateways</div>
+              </div>
               <button class="button small" id="btnRefreshSessions">⟳ Refresh Live Wi-Fi</button>
             </div>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>USER / PASS</th><th>HOTSPOT GATEWAY</th><th>IP / MAC ADDRESS</th><th>DATA (DOWN / UP)</th><th>CONNECTED AT</th><th>STATUS</th><th></th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>USER / PASS</th>
+                    <th>HOTSPOT GATEWAY</th>
+                    <th>IP / MAC ADDRESS</th>
+                    <th>DATA (DOWN / UP)</th>
+                    <th>CONNECTED AT</th>
+                    <th>STATUS</th>
+                    <th></th>
+                  </tr>
+                </thead>
                 <tbody id="sessionsTableBody"></tbody>
               </table>
             </div>
@@ -315,7 +518,10 @@
         <!-- STAFF & SHIFTS -->
         <section class="page" id="page-staff">
           <div class="page-heading">
-            <div><h1>Attendants, Shifts &amp; Audit</h1><p class="page-subtitle">Track cyber/shop attendant cash sales, M-PESA totals, and activity logs.</p></div>
+            <div>
+              <h1>Attendants, Shifts &amp; Audit</h1>
+              <p class="page-subtitle">Track cyber/shop attendant cash sales, M-PESA totals, and activity logs.</p>
+            </div>
             <div class="heading-actions">
               <button class="button" id="btnShiftAction">Open Shift</button>
               <button class="button primary" id="btnAddStaff" data-perm="*">＋ Add Attendant</button>
@@ -323,30 +529,73 @@
           </div>
 
           <section class="panel table-panel">
-            <div class="table-toolbar"><div><div class="panel-title">Shift Cash Reconciliations</div><div class="panel-subtitle">Opening float vs expected cash from walk-in voucher sales</div></div></div>
+            <div class="table-toolbar">
+              <div>
+                <div class="panel-title">Shift Cash Reconciliations</div>
+                <div class="panel-subtitle">Opening float vs expected cash from walk-in voucher sales</div>
+              </div>
+            </div>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>ATTENDANT</th><th>OPENED</th><th>FLOAT</th><th>EXPECTED CASH</th><th>COUNTED CASH</th><th>M-PESA</th><th>VOUCHERS</th><th>STATUS</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>ATTENDANT</th>
+                    <th>OPENED</th>
+                    <th>FLOAT</th>
+                    <th>EXPECTED CASH</th>
+                    <th>COUNTED CASH</th>
+                    <th>M-PESA</th>
+                    <th>VOUCHERS</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
                 <tbody id="shiftsTableBody"></tbody>
               </table>
             </div>
           </section>
 
           <section class="panel table-panel" id="staffUsersPanel">
-            <div class="table-toolbar"><div><div class="panel-title">Staff Accounts</div><div class="panel-subtitle">Admin, Cashier/Attendant, and Technician roles</div></div></div>
+            <div class="table-toolbar">
+              <div>
+                <div class="panel-title">Staff Accounts</div>
+                <div class="panel-subtitle">Admin, Cashier/Attendant, and Technician roles</div>
+              </div>
+            </div>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>NAME</th><th>USERNAME</th><th>ROLE</th><th>LAST LOGIN</th><th>STATUS</th><th></th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>NAME</th>
+                    <th>USERNAME</th>
+                    <th>ROLE</th>
+                    <th>LAST LOGIN</th>
+                    <th>STATUS</th>
+                    <th></th>
+                  </tr>
+                </thead>
                 <tbody id="staffTableBody"></tbody>
               </table>
             </div>
           </section>
 
           <section class="panel table-panel" id="auditPanel">
-            <div class="table-toolbar"><div><div class="panel-title">Activity Log</div><div class="panel-subtitle">Recent logins, voucher sales, and router actions</div></div></div>
+            <div class="table-toolbar">
+              <div>
+                <div class="panel-title">Activity Log</div>
+                <div class="panel-subtitle">Recent logins, voucher sales, and router actions</div>
+              </div>
+            </div>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>TIME</th><th>ACTOR</th><th>ACTION</th><th>TARGET</th><th>DETAILS</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>TIME</th>
+                    <th>ACTOR</th>
+                    <th>ACTION</th>
+                    <th>TARGET</th>
+                    <th>DETAILS</th>
+                  </tr>
+                </thead>
                 <tbody id="auditTableBody"></tbody>
               </table>
             </div>
@@ -356,36 +605,69 @@
         <!-- REPORTS -->
         <section class="page" id="page-reports">
           <div class="page-heading">
-            <div><h1>Hotspot Sales Reports</h1><p class="page-subtitle">Export CSV reports of M-PESA collections, sold vouchers, and active hotspot users.</p></div>
+            <div>
+              <h1>Hotspot Sales Reports</h1>
+              <p class="page-subtitle">Export CSV reports of M-PESA collections, sold vouchers, and active hotspot
+                users.</p>
+            </div>
             <div class="heading-actions">
-              <a class="button primary" href="/api/admin/reports/export?type=transactions">⇩ Payments CSV</a>
-              <a class="button" href="/api/admin/reports/export?type=vouchers">⇩ Vouchers CSV</a>
-              <a class="button" href="/api/admin/reports/export?type=customers">⇩ Hotspot Users CSV</a>
+              <a class="button primary" href="api/admin/reports/export?type=transactions">⇩ Payments CSV</a>
+              <a class="button" href="api/admin/reports/export?type=vouchers">⇩ Vouchers CSV</a>
+              <a class="button" href="api/admin/reports/export?type=customers">⇩ Hotspot Users CSV</a>
             </div>
           </div>
           <div class="cards">
-            <article class="card metric emerald"><div class="metric-head"><span>30-Day Hotspot Sales</span></div><div class="metric-value" id="repMonthRev">0</div><div class="metric-foot">Total collected</div></article>
-            <article class="card metric"><div class="metric-head"><span>M-PESA Total</span></div><div class="metric-value" id="repMpesaRev">0</div><div class="metric-foot">STK Push &amp; Till/Paybill</div></article>
-            <article class="card metric amber"><div class="metric-head"><span>Cash Voucher Sales</span></div><div class="metric-value" id="repCashRev">0</div><div class="metric-foot">Walk-in sales</div></article>
-            <article class="card metric"><div class="metric-head"><span>Total Vouchers Issued</span></div><div class="metric-value" id="repPppoeCount">0</div><div class="metric-foot">All generated passes</div></article>
+            <article class="card metric emerald">
+              <div class="metric-head"><span>30-Day Hotspot Sales</span></div>
+              <div class="metric-value" id="repMonthRev">0</div>
+              <div class="metric-foot">Total collected</div>
+            </article>
+            <article class="card metric">
+              <div class="metric-head"><span>M-PESA Total</span></div>
+              <div class="metric-value" id="repMpesaRev">0</div>
+              <div class="metric-foot">STK Push &amp; Till/Paybill</div>
+            </article>
+            <article class="card metric amber">
+              <div class="metric-head"><span>Cash Voucher Sales</span></div>
+              <div class="metric-value" id="repCashRev">0</div>
+              <div class="metric-foot">Walk-in sales</div>
+            </article>
+            <article class="card metric">
+              <div class="metric-head"><span>Total Vouchers Issued</span></div>
+              <div class="metric-value" id="repPppoeCount">0</div>
+              <div class="metric-foot">All generated passes</div>
+            </article>
           </div>
           <section class="panel">
-            <div class="panel-head"><div><div class="panel-title">7-Day Hotspot Revenue Curve</div><div class="panel-subtitle">Daily sales trend</div></div></div>
-            <div class="chart-wrap"><div class="chart" id="reportChart"></div></div>
-            <div class="legend"><span><i class="legend-dot"></i>Hotspot Revenue</span><span><i class="legend-dot light"></i>New Wi-Fi Users</span></div>
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">7-Day Hotspot Revenue Curve</div>
+                <div class="panel-subtitle">Daily sales trend</div>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <div class="chart" id="reportChart"></div>
+            </div>
+            <div class="legend"><span><i class="legend-dot"></i>Hotspot Revenue</span><span><i
+                  class="legend-dot light"></i>New Wi-Fi Users</span></div>
           </section>
         </section>
 
         <!-- SETTINGS -->
         <section class="page" id="page-settings">
           <div class="page-heading">
-            <div><h1>Hotspot Settings</h1><p class="page-subtitle">Hotspot branding, M-PESA Daraja Till/Paybill keys, and Wi-Fi Hotspot tariff plans.</p></div>
+            <div>
+              <h1>Hotspot Settings</h1>
+              <p class="page-subtitle">Hotspot branding, M-PESA Daraja Till/Paybill keys, and Wi-Fi Hotspot tariff
+                plans.</p>
+            </div>
           </div>
           <div class="settings-grid">
             <article class="card setting-card">
               <h2>Hotspot Identity &amp; Support</h2>
               <p>Shown on the customer Wi-Fi splash screen and printed QR voucher tickets.</p>
-              <div class="setting-field"><label for="setCompanyName">Hotspot / Business Name</label><input id="setCompanyName" placeholder="e.g. Carltech Hotspot"></div>
+              <div class="setting-field"><label for="setCompanyName">Hotspot / Business Name</label><input
+                  id="setCompanyName" placeholder="e.g. Carltech Hotspot"></div>
               <div class="setting-field"><label for="setCurrency">Currency</label>
                 <select id="setCurrency">
                   <option value="KES">KES — Kenyan Shilling</option>
@@ -399,13 +681,16 @@
                 <div class="setting-field"><input id="setInvoicePrefix" value="CT-REC"></div>
                 <div class="setting-field"><input id="setTaxRate" type="number" value="0"></div>
               </div>
-              <div class="setting-field"><label for="setWhatsapp">WhatsApp Support Number (e.g. 254712345678)</label><input id="setWhatsapp" placeholder="2547XXXXXXXX"></div>
-              <button class="button primary small" id="btnSaveGeneralSettings" style="margin-top:14px">Save Hotspot Info</button>
+              <div class="setting-field"><label for="setWhatsapp">WhatsApp Support Number (e.g.
+                  254712345678)</label><input id="setWhatsapp" placeholder="2547XXXXXXXX"></div>
+              <button class="button primary small" id="btnSaveGeneralSettings" style="margin-top:14px">Save Hotspot
+                Info</button>
             </article>
 
             <article class="card setting-card">
               <h2>M-PESA Daraja Setup</h2>
-              <p>Use <strong>Simulator</strong> to test instant 1-tap Wi-Fi purchases locally, or enter your Safaricom Paybill/Till keys.</p>
+              <p>Use <strong>Simulator</strong> to test instant 1-tap Wi-Fi purchases locally, or enter your Safaricom
+                Paybill/Till keys.</p>
               <div class="setting-field"><label for="mpesaMode">M-PESA Mode</label>
                 <select id="mpesaMode">
                   <option value="simulator">Simulator (Instant Local Test Mode)</option>
@@ -414,7 +699,8 @@
                 </select>
               </div>
               <div class="field-row">
-                <div class="setting-field"><label for="mpesaShortcode">Till / Paybill Number</label><input id="mpesaShortcode"></div>
+                <div class="setting-field"><label for="mpesaShortcode">Till / Paybill Number</label><input
+                    id="mpesaShortcode"></div>
                 <div class="setting-field"><label for="mpesaType">Account Type</label>
                   <select id="mpesaType">
                     <option value="CustomerBuyGoodsOnline">BuyGoods Till</option>
@@ -422,18 +708,26 @@
                   </select>
                 </div>
               </div>
-              <div class="setting-field"><label for="mpesaKey">Consumer Key</label><input id="mpesaKey" placeholder="Daraja Consumer Key"></div>
+              <div class="setting-field"><label for="mpesaKey">Consumer Key</label><input id="mpesaKey"
+                  placeholder="Daraja Consumer Key"></div>
               <div class="field-row">
-                <div class="setting-field"><label for="mpesaSecret">Consumer Secret</label><input id="mpesaSecret" type="password" placeholder="Encrypted · blank keeps saved"></div>
-                <div class="setting-field"><label for="mpesaPasskey">STK Passkey</label><input id="mpesaPasskey" type="password" placeholder="Encrypted · blank keeps saved"></div>
+                <div class="setting-field"><label for="mpesaSecret">Consumer Secret</label><input id="mpesaSecret"
+                    type="password" placeholder="Encrypted · blank keeps saved"></div>
+                <div class="setting-field"><label for="mpesaPasskey">STK Passkey</label><input id="mpesaPasskey"
+                    type="password" placeholder="Encrypted · blank keeps saved"></div>
               </div>
-              <div class="setting-field"><label for="mpesaCallback">HTTPS Callback URL</label><input id="mpesaCallback" placeholder="https://hotspot.yourdomain.com/api/mpesa/callback"></div>
+              <div class="setting-field"><label for="mpesaCallback">HTTPS Callback URL</label><input id="mpesaCallback"
+                  placeholder="https://hotspot.yourdomain.com/api/mpesa/callback"></div>
               <button class="button primary small" id="btnSaveMpesa" style="margin-top:14px">Save M-PESA Setup</button>
             </article>
 
             <article class="card setting-card wide">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-                <div><h2>Wi-Fi Hotspot Packages</h2><p>Set prices, durations (1 Hr, 3 Hrs, 24 Hrs, 7 Days, 30 Days), speed limits, and device counts shown on the Hotspot splash screen.</p></div>
+                <div>
+                  <h2>Wi-Fi Hotspot Packages</h2>
+                  <p>Set prices, durations (1 Hr, 3 Hrs, 24 Hrs, 7 Days, 30 Days), speed limits, and device counts shown
+                    on the Hotspot splash screen.</p>
+                </div>
                 <button class="button small primary" id="btnAddPackage">＋ Add Wi-Fi Package</button>
               </div>
               <div id="packageSettingsList" style="margin-top:14px"></div>
@@ -443,12 +737,17 @@
               <h2>Expiry Cleanup &amp; WhatsApp Alerts</h2>
               <p>Automatically disconnects expired hotspot passes and prepares WhatsApp renewal messages.</p>
               <div class="field-row">
-                <div class="setting-field"><label for="remDays">Alert days before weekly/monthly pass expires</label><input id="remDays" type="number" min="0" max="30"></div>
+                <div class="setting-field"><label for="remDays">Alert days before weekly/monthly pass
+                    expires</label><input id="remDays" type="number" min="0" max="30"></div>
                 <div class="setting-field"><label for="remAutoSuspend">Auto-disconnect expired Wi-Fi passes</label>
-                  <select id="remAutoSuspend"><option value="true">Enabled</option><option value="false">Disabled</option></select>
+                  <select id="remAutoSuspend">
+                    <option value="true">Enabled</option>
+                    <option value="false">Disabled</option>
+                  </select>
                 </div>
               </div>
-              <div class="setting-field"><label for="remTemplate">WhatsApp Message ({name}, {package}, {expires_at}, {amount})</label><textarea id="remTemplate" rows="2"></textarea></div>
+              <div class="setting-field"><label for="remTemplate">WhatsApp Message ({name}, {package}, {expires_at},
+                  {amount})</label><textarea id="remTemplate" rows="2"></textarea></div>
               <button class="button small" id="btnSaveReminders" style="margin-top:12px">Save Expiry Rules</button>
             </article>
           </div>
@@ -470,6 +769,8 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="public/js/admin.js?v=4.0"></script>
+  <script src="public/js/demo-api.js?v=4.1"></script>
+  <script src="public/js/admin.js?v=4.1"></script>
 </body>
+
 </html>
